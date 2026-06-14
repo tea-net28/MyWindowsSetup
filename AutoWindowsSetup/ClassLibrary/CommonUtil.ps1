@@ -10,8 +10,8 @@
     ファイル名: CommonUtil.ps1
     作成日: 2026-02-07
     依存: Logger.ps1
-    
-    使用方法: 
+
+    使用方法:
         . "$PSScriptRoot\ClassLibrary\Logger.ps1"
         . "$PSScriptRoot\ClassLibrary\CommonUtil.ps1"
 
@@ -111,7 +111,9 @@ class CommonUtil {
         try {
             [CommonUtil]::EnsureRegistryPath($Path, $false)
 
-            Set-ItemProperty -Path $Path -Name $Name -Value $Value -Type $Type -Force
+            # -ErrorAction Stop を付けないと非終了エラー (例: UnauthorizedAccessException)
+            # が catch されず、失敗しても $true を返してしまうため必須
+            Set-ItemProperty -Path $Path -Name $Name -Value $Value -Type $Type -Force -ErrorAction Stop
 
             if ($ShowMessage) {
                 [Logger]::Success("レジストリ値を設定しました: $Path\$Name = $Value")
