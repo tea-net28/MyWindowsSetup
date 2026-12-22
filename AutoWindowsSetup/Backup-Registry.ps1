@@ -19,9 +19,9 @@ foreach ($hive in $hives) {
     reg export $hive $exportPath /y 2>&1 | Out-Null
 }
 
-# 古いバックアップを削除（30日以上前）
+# 古いバックアップを削除 (14日以上前)
 Get-ChildItem -Path $backupPath -Directory | Where-Object {
-    $_.Name -match "Backup_" -and $_.CreationTime -lt (Get-Date).AddDays(-30)
+    $_.Name -match "Backup_" -and $_.CreationTime -lt (Get-Date).AddDays(-14)
 } | Remove-Item -Recurse -Force
 
 Write-Output "Registry backup completed: $backupFolder"
