@@ -78,7 +78,8 @@ else {
     [Logger]::Write("PowerShell 7 をインストールしています...")
     winget install -e --id Microsoft.PowerShell --silent --accept-package-agreements --accept-source-agreements
 
-    if (Test-Path $ps7ExePath) {
+    # winget が MSIX 版を導入した場合は Program Files に配置されないため、コマンドの有無も確認する
+    if ((Test-Path $ps7ExePath) -or ($null -ne (Get-Command pwsh -ErrorAction SilentlyContinue))) {
         [Logger]::Success("PowerShell 7 のインストールが完了しました")
     }
     else {
